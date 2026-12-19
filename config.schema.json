@@ -1,0 +1,53 @@
+{
+  "schema": {
+    "type": "object",
+    "required": ["source_device_id"],
+    "properties": {
+      "source_device_id": {
+        "type": "string",
+        "title": "Smart plug",
+        "placeholder": "plug-laundry-01",
+        "description": "Id of the plug that reports the appliance's power. Tap Scan to pick one from your hub.",
+        "discover": {
+          "action": "discover",
+          "params": { "kind": "plug" },
+          "labelKey": "label",
+          "valueKey": "value",
+          "hint": "Tap Scan to pick the smart plug that powers the appliance"
+        }
+      },
+      "on_threshold_w": {
+        "type": "number",
+        "title": "Running threshold (W)",
+        "default": 50,
+        "minimum": 0,
+        "description": "Power above this means the appliance has started."
+      },
+      "price_per_kwh": {
+        "type": "number",
+        "title": "Price per kWh",
+        "default": 0.25,
+        "minimum": 0,
+        "description": "Price used to estimate the cost of each cycle."
+      },
+      "off_delay_seconds": {
+        "type": "integer",
+        "title": "End delay (seconds)",
+        "default": 120,
+        "minimum": 0,
+        "maximum": 3600,
+        "advanced": true,
+        "description": "How long power must stay low before a cycle ends."
+      },
+      "interval_seconds": {
+        "type": "integer",
+        "title": "Check interval (seconds)",
+        "default": 10,
+        "minimum": 5,
+        "maximum": 3600,
+        "advanced": true,
+        "description": "How often elapsed time and energy are updated."
+      }
+    }
+  }
+}

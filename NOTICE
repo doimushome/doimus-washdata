@@ -1,0 +1,10 @@
+Doimus WashData — NOTICE
+
+Inspired by the idea behind HACS WashData:
+    https://github.com/3dg1luk43/ha_washdata
+Upstream is licensed under AGPL-3.0.
+
+This plugin is a clean-room implementation written from scratch for Doimus
+from the public behaviour description and the Doimus plugin SDK. No upstream
+source code, configuration or assets were copied, cloned or adapted here.
+This repository is licensed under the MIT License (see LICENSE.md).

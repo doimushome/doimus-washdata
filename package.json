@@ -1,0 +1,24 @@
+{
+  "name": "doimus-washdata",
+  "version": "0.1.0",
+  "description": "Local Doimus processor that turns a smart plug's power readings into appliance cycles with duration, energy and cost",
+  "license": "MIT",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "permissions": [
+      "devices:read",
+      "devices:virtual"
+    ],
+    "test_action": "testConfig"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-washdata.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-washdata/issues",
+  "homepage": "https://github.com/doimushome/doimus-washdata#readme"
+}
