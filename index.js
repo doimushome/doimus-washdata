@@ -84,16 +84,11 @@ function wattsFrom(entry) {
 function statusState(state, watts) {
   const source = state.mirror.get(state.cfg.sourceId);
   const elapsedMin = state.cycleElapsedMs / 60000;
-  const remainingMin =
-    state.phase === "running" && state.learnedDurationMs > 0
-      ? Math.max(0, (state.learnedDurationMs - state.cycleElapsedMs) / 60000)
-      : 0;
-  const progress =
-    state.phase === "finished"
-      ? 100
-      : state.phase === "running" && state.learnedDurationMs > 0
-        ? Math.min(100, (state.cycleElapsedMs / state.learnedDurationMs) * 100)
-        : 0;
+  const learned = state.phase === "running" && state.learnedDurationMs > 0;
+  const remainingMin = learned ? Math.max(0, (state.learnedDurationMs - state.cycleElapsedMs) / 60000) : 0;
+  const progress = state.phase === "finished"
+    ? 100
+    : learned ? Math.min(100, (state.cycleElapsedMs / state.learnedDurationMs) * 100) : 0;
   return {
     on: state.enabled,
     phase: state.phase,
@@ -121,7 +116,7 @@ function subtitleFor(state, entry, watts) {
     if (state.learnedDurationMs > 0) {
       const left = Math.max(0, (state.learnedDurationMs - state.cycleElapsedMs) / 60000);
       return left > 0
-        ? `${name} running — ${Math.max(1, Math.ceil(left))} min left`
+        ? `${name} running — ${Math.ceil(left)} min left`
         : `${name} running — finishing up`;
     }
     return `${name} running — learning this cycle`;
@@ -324,14 +319,12 @@ function start(config, api) {
 function setConfig(config) {
   const api = active && active.api;
   if (!api) return;
-  stop();
-  start(config, api);
+  start(config, api); // start() stops the previous run first
 }
 
 function stop() {
   if (active) {
     if (active.timer) clearInterval(active.timer);
-    active.timer = null;
     active = null;
   }
   while (disposers.length) disposers.pop()();
