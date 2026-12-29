@@ -1,6 +1,6 @@
 {
   "name": "doimus-washdata",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local Doimus processor that turns a smart plug's power readings into appliance cycles with duration, energy and cost",
   "license": "MIT",
   "main": "index.js",
